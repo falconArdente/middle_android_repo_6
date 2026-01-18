@@ -1,4 +1,4 @@
-package ru.yandexpraktikum.add_note.presentation;
+package ru.yandexpraktikum.add_note.presentation
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -26,18 +26,22 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
 import ru.yandexpraktikum.add_note.R
 import ru.yandexpraktikum.core.presentation.model.NoteUi
 
+/**
+ * Новая заметка
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddNoteScreen(
     modifier: Modifier = Modifier,
     onBackClick: () -> Unit,
-    viewModel: AddNoteViewModel
 ) {
     var title by remember { mutableStateOf("") }
     var content by remember { mutableStateOf("") }
+    val viewModel: AddNoteViewModel = hiltViewModel()
 
     Scaffold(
         modifier = modifier,
