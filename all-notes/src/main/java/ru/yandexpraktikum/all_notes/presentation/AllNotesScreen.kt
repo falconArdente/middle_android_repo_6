@@ -35,17 +35,21 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
 import kotlinx.coroutines.launch
 import ru.yandexpraktikum.all_notes.R
 import ru.yandexpraktikum.core.presentation.model.NoteUi
 
+/**
+ * Список заметок
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AllNotesScreen(
     modifier: Modifier = Modifier,
     onAddNoteClick: () -> Unit,
-    viewModel: AllNotesViewModel
 ) {
+    val viewModel: AllNotesViewModel = hiltViewModel()
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
 

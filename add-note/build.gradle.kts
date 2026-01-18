@@ -2,12 +2,13 @@ plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.hilt)
+    alias(libs.plugins.kotlin.kapt)
 }
 
 android {
     namespace = "ru.yandexpraktikum.add_note"
     compileSdk = 35
-
     defaultConfig {
         minSdk = 26
 
@@ -37,7 +38,6 @@ android {
 }
 
 dependencies {
-
     implementation(project(":core"))
     implementation(project(":core-ui"))
     implementation(libs.androidx.core.ktx)
@@ -55,4 +55,7 @@ dependencies {
     androidTestImplementation(libs.androidx.ui.test.junit4)
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
+    implementation(libs.hilt.android)
+    kapt(libs.hilt.compiler)
+    implementation(libs.hilt.navigation.compose)
 }
